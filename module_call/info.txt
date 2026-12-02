@@ -1,0 +1,17 @@
+Tutorial - https://go.dev/doc/tutorial/create-module
+
+---------- Highlights
+In Go, the `:=` operator is a shortcut for declaring and initializing a variable in one line (Go uses the value on the right to determine the variable's type). Taking the long way, you might have written this as:
+
+var message string
+message = fmt.Sprintf("Hi, %v. Welcome!", name)
+
+--
+go mod edit -replace example.com/greetings=../greetings
+The command specifies that example.com/greetings should be replaced with ../greetings for the purpose of locating the dependency.
+
+go mod tidy   # To install the mentioned dependencies/packages in the main go file
+--
+Declare a main package. In Go, code executed as an application must be in a main package.
+Import two packages: example.com/greetings and the fmt package. This gives your code access to functions in those packages. Importing example.com/greetings (the package contained in the module you created earlier) gives you access to the Hello function. You also import fmt, with functions for handling input and output text (such as printing text to the console).
+Get a greeting by calling the greetings package’s Hello function.
